@@ -8,8 +8,15 @@ async function main() {
     auth: process.env.NOTION_TOKEN,
   });
 
-  const response = await notion.databases.query({
+  const database = await notion.databases.retrieve({
     database_id: "FIXME",
+  });
+  if (!("data_sources" in database)) {
+    throw new Error("Database response has no data sources");
+  }
+
+  const response = await notion.dataSources.query({
+    data_source_id: database.data_sources[0].id,
   });
 
   console.log("Got response:", response);
