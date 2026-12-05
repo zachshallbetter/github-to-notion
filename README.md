@@ -1,38 +1,36 @@
-# notion-sdk-typescript-starter
+# github-to-notion
 
-This is a template repository for getting started with the [Notion SDK](https://github.com/makenotion/notion-sdk-js)
-and [TypeScript](https://www.typescriptlang.org/).
+A TypeScript starter for scripts that use the [Notion SDK](https://github.com/makenotion/notion-sdk-js). Despite the repository name, **it does not connect GitHub to Notion**: the only code is the starter's example script, which retrieves a Notion database and prints the query result for its first data source. The layout follows the official [notion-sdk-typescript-starter](https://github.com/makenotion/notion-sdk-typescript-starter). The GitHub-to-Notion sync the name describes has not been written.
 
-To use this template, click the big green "Use this template" button in the upper-right corner. After some questions,
-GitHub will create a new clone under your account, and then you can get started customizing.
+It is for developers who want a minimal, typechecked Node project to start a Notion API script from. Clone it and edit `src/index.ts`.
 
 ## Features
 
 - TypeScript for type checking.
 - [Prettier](https://prettier.io/) for code formatting.
-- A minimal GitHub Actions workflow that typechecks your code.
+- A minimal GitHub Actions workflow that typechecks the code.
 - [Dotenv](https://www.npmjs.com/package/dotenv) for configuring your Notion API token.
 - [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates)
-  for ensuring your (and this template's!) dependencies are up to date.
-- Our lovely Notion SDK!
+  for keeping dependencies up to date.
+- The Notion SDK (`@notionhq/client`).
 
-## What to do after duplicating
+## Getting started
 
 1. Make sure you've [created a Notion integration](https://developers.notion.com/docs/getting-started) and have a secret Notion token.
 2. Add your Notion token to a `.env` file at the root of this repository: `echo "NOTION_TOKEN=[your token here]" > .env`.
 3. Run `npm install`.
-4. Edit the `database_id` in `index.ts` from FIXME to be any database currently shared with your integration.
+4. Edit the `database_id` in `src/index.ts` from FIXME to be any database currently shared with your integration.
 5. Run `npm start` to run the script.
 
 Now you can head over to our [developer documentation](https://developers.notion.com/) for more information on using the Notion API!
 
 ## NPM Scripts
 
-This template has a few built-in NPM scripts:
+The `package.json` scripts:
 
 | Script              | Action                                                                                                                                                                          |
 | - | - |
-| `npm start`         | Run `index.ts`.                                                                                                                                                                 |
+| `npm start`         | Run `src/index.ts`.                                                                                                                                                               |
 | `npm run typecheck` | Type check using the TypeScript compiler.                                                                                                                                       |
 | `npm run format`    | Format using Prettier (also recommended: the [Prettier VS Code extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) if you're using VS code.) |
 | `npm run build`     | Build JavaScript into the `dist/` directory. You normally shouldn't need this if you're using `npm start`.                                                                      |
@@ -51,8 +49,7 @@ placeholder.
 
 ## Status and limitations
 
-The script is still the template's example: `database_id` in `src/index.ts` is `FIXME` and it prints the raw query
-response. It does not yet connect GitHub to Notion. The package is `private` at version 1.0.0 and publishes nothing.
+The script is still the starter's example: `database_id` in `src/index.ts` is `FIXME`, so `npm start` fails until you set it to a database shared with your integration, and it prints the raw query response. Nothing here reads from GitHub. The package is `private` at version 1.0.0 and publishes nothing. `package.json` is still named `notion-sdk-project`.
 
 ## License
 
