@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "ts-node src/index.ts",
+    "start": "npm run build && node dist/index.js",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "format": "prettier --write src/**/*.ts"
@@ -21,7 +21,6 @@
     "@types/dotenv": "^8.2.3",
     "@types/node": "^26.6.11",
     "prettier": "^3.10.2",
-    "ts-node": "^10.9.2",
     "typescript": "^5.2.2"
   }
 }

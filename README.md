@@ -8,7 +8,7 @@ It is for developers who want a minimal, typechecked Node project to start a Not
 
 - TypeScript for type checking.
 - [Prettier](https://prettier.io/) for code formatting.
-- A minimal GitHub Actions workflow that typechecks the code.
+- A GitHub Actions workflow that typechecks and builds the code.
 - [Dotenv](https://www.npmjs.com/package/dotenv) for configuring your Notion API token.
 - [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates)
   for keeping dependencies up to date.
@@ -18,7 +18,7 @@ It is for developers who want a minimal, typechecked Node project to start a Not
 
 1. Make sure you've [created a Notion integration](https://developers.notion.com/docs/getting-started) and have a secret Notion token.
 2. Add your Notion token to a `.env` file at the root of this repository: `echo "NOTION_TOKEN=[your token here]" > .env`.
-3. Run `npm install`.
+3. Use Node.js 26 as specified in `.nvmrc`, then run `npm ci`.
 4. Edit the `database_id` in `src/index.ts` from FIXME to be any database currently shared with your integration.
 5. Run `npm start` to run the script.
 
@@ -30,21 +30,21 @@ The `package.json` scripts:
 
 | Script              | Action                                                                                                                                                                          |
 | - | - |
-| `npm start`         | Run `src/index.ts`.                                                                                                                                                               |
+| `npm start` | Compile and run the example script. |
 | `npm run typecheck` | Type check using the TypeScript compiler.                                                                                                                                       |
 | `npm run format`    | Format using Prettier (also recommended: the [Prettier VS Code extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) if you're using VS code.) |
-| `npm run build`     | Build JavaScript into the `dist/` directory. You normally shouldn't need this if you're using `npm start`.                                                                      |
+| `npm run build` | Build JavaScript into the `dist/` directory. |
 
 ## Repository map
 
 - `src/index.ts`: the script. It reads `NOTION_TOKEN` from `.env` and queries a Notion database.
-- `.github/workflows/ci.yml`: typechecks on pushes and pull requests to `main`.
+- `.github/workflows/ci.yml`: typechecks and builds on code changes pushed or proposed to `main`.
 - `.github/dependabot.yml`: dependency update configuration.
 - `package.json`, `tsconfig.json`, `.prettierrc`: scripts and configuration.
 
 ## How to verify
 
-`npm run typecheck` is the only automated check; it is what CI runs. There is no test suite, and `npm test` is the npm
+CI runs `npm run typecheck` and `npm run build` using the Node version in `.nvmrc`. There is no test suite, and `npm test` is the npm
 placeholder.
 
 ## Status and limitations

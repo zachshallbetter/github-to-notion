@@ -12,19 +12,17 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  NODE_VERSION: 16.x
-
 jobs:
   typecheck:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
+      - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: ${{ env.NODE_VERSION }}
-      - uses: actions/checkout@v3
+          node-version-file: .nvmrc
       - run: |
-          npm install
+          npm ci
           npm run typecheck
+          npm run build
