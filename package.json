@@ -14,7 +14,7 @@
   "keywords": [],
   "author": "Zach Shallbetter",
   "dependencies": {
-    "@notionhq/client": "^5.34.0",
+    "@notionhq/client": "^5.35.0",
     "dotenv": "^18.0.10"
   },
   "devDependencies": {
